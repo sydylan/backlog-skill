@@ -121,6 +121,7 @@ class Backlog(unittest.TestCase):
         project, tree, clean = (os.path.join(self.folder, n) for n in ('project', 'tree', 'clean'))
         os.makedirs(project)
         git(project, 'init', '-q')
+        git(project, 'config', 'core.autocrlf', 'false')  # Windows would rewrite the line endings
         put(project, 'a.txt', b'one\n')
         put(project, '.gitignore', b'.env\n')
         git(project, 'add', '-A')
